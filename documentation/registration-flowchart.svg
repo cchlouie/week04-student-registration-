@@ -1,0 +1,84 @@
+<svg viewBox="0 0 760 1000" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#db2777"/>
+    </marker>
+    <marker id="arrowRose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#fb7185"/>
+    </marker>
+  </defs>
+
+  <rect width="760" height="1000" fill="#fdf2f8"/>
+  <text x="380" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#db2777">Student Registration Flowchart</text>
+
+  <!-- Start -->
+  <rect x="270" y="60" width="220" height="46" rx="23" fill="#db2777"/>
+  <text x="380" y="88" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="600">User Opens Registration Page</text>
+
+  <line x1="380" y1="106" x2="380" y2="140" stroke="#ec4899" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Fill form -->
+  <rect x="255" y="140" width="250" height="50" rx="14" fill="#ffffff" stroke="#fbcfe8" stroke-width="2"/>
+  <text x="380" y="170" text-anchor="middle" font-size="14" fill="#831843">Fill Out Registration Form</text>
+
+  <line x1="380" y1="190" x2="380" y2="224" stroke="#ec4899" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Submit -->
+  <rect x="230" y="224" width="300" height="50" rx="14" fill="#ffffff" stroke="#fbcfe8" stroke-width="2"/>
+  <text x="380" y="254" text-anchor="middle" font-size="14" fill="#831843">Submit Registration (POST /students)</text>
+
+  <line x1="380" y1="274" x2="380" y2="308" stroke="#ec4899" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Validation -->
+  <rect x="230" y="308" width="300" height="50" rx="14" fill="#ffffff" stroke="#fbcfe8" stroke-width="2"/>
+  <text x="380" y="338" text-anchor="middle" font-size="14" fill="#831843">Laravel Validation (StoreStudentRequest)</text>
+
+  <line x1="380" y1="358" x2="380" y2="392" stroke="#ec4899" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Decision diamond -->
+  <polygon points="380,392 480,447 380,502 280,447" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+  <text x="380" y="452" text-anchor="middle" font-size="14" font-weight="600" fill="#9d174d">Valid Data?</text>
+
+  <!-- No branch (left) -->
+  <line x1="280" y1="447" x2="150" y2="447" stroke="#fb7185" stroke-width="2" marker-end="url(#arrowRose)"/>
+  <text x="215" y="435" text-anchor="middle" font-size="13" font-weight="700" fill="#e11d48">No</text>
+
+  <rect x="30" y="422" width="240" height="50" rx="14" fill="#fff1f2" stroke="#fda4af" stroke-width="2"/>
+  <text x="150" y="452" text-anchor="middle" font-size="13" fill="#9f1239">Display Validation Errors</text>
+
+  <!-- loop back to fill form -->
+  <path d="M150,422 L150,165 L255,165" fill="none" stroke="#fb7185" stroke-width="2" marker-end="url(#arrowRose)"/>
+  <text x="120" y="300" text-anchor="middle" font-size="12" fill="#e11d48" transform="rotate(-90 120 300)">Re-fill with old input</text>
+
+  <!-- Yes branch (right) -->
+  <line x1="480" y1="447" x2="610" y2="447" stroke="#ec4899" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="545" y="435" text-anchor="middle" font-size="13" font-weight="700" fill="#db2777">Yes</text>
+
+  <rect x="490" y="422" width="240" height="50" rx="14" fill="#ffffff" stroke="#fbcfe8" stroke-width="2"/>
+  <text x="610" y="446" text-anchor="middle" font-size="13" fill="#831843">Upload Profile Picture</text>
+  <text x="610" y="462" text-anchor="middle" font-size="11" fill="#be185d">(Storage::disk('public'))</text>
+
+  <line x1="610" y1="472" x2="610" y2="516" stroke="#ec4899" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="490" y="516" width="240" height="50" rx="14" fill="#ffffff" stroke="#fbcfe8" stroke-width="2"/>
+  <text x="610" y="546" text-anchor="middle" font-size="13" fill="#831843">Save Student Record (MySQL)</text>
+
+  <line x1="610" y1="566" x2="610" y2="610" stroke="#ec4899" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="490" y="610" width="240" height="50" rx="14" fill="#ffffff" stroke="#fbcfe8" stroke-width="2"/>
+  <text x="610" y="640" text-anchor="middle" font-size="13" fill="#831843">Flash Success Message</text>
+
+  <line x1="610" y1="660" x2="610" y2="704" stroke="#ec4899" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="490" y="704" width="240" height="50" rx="14" fill="#ffffff" stroke="#fbcfe8" stroke-width="2"/>
+  <text x="610" y="734" text-anchor="middle" font-size="13" fill="#831843">Redirect to Student Profile</text>
+
+  <!-- merge down to end -->
+  <path d="M610,754 L610,860 L380,860" fill="none" stroke="#ec4899" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- End -->
+  <rect x="255" y="860" width="250" height="50" rx="25" fill="#db2777"/>
+  <text x="380" y="890" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="600">Student Profile Page Displayed</text>
+
+  <text x="380" y="970" text-anchor="middle" font-size="12" fill="#be185d">Mini Project 03 — Student Registration System (ITST 302)</text>
+</svg>

@@ -1,0 +1,80 @@
+<svg viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrowLc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#db2777"/>
+    </marker>
+    <marker id="arrowRoseLc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e11d48"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="620" fill="#fdf2f8"/>
+  <text x="450" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#db2777">Laravel Request Lifecycle</text>
+  <text x="450" y="56" text-anchor="middle" font-size="13" fill="#831843">POST /students — registering a new student</text>
+
+  <!-- Stage boxes: 7 columns -->
+  <!-- 1 Browser -->
+  <rect x="20" y="150" width="110" height="90" rx="16" fill="#db2777"/>
+  <text x="75" y="200" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Browser</text>
+  <text x="75" y="270" text-anchor="middle" font-size="10" fill="#831843">Submits form-data</text>
+  <text x="75" y="284" text-anchor="middle" font-size="10" fill="#831843">(multipart/form-data)</text>
+
+  <!-- 2 Route -->
+  <rect x="152" y="150" width="110" height="90" rx="16" fill="#ffffff" stroke="#fbcfe8" stroke-width="2"/>
+  <text x="207" y="200" text-anchor="middle" font-size="14" font-weight="700" fill="#831843">Route</text>
+  <text x="207" y="270" text-anchor="middle" font-size="10" fill="#831843">routes/web.php</text>
+  <text x="207" y="284" text-anchor="middle" font-size="10" fill="#831843">students.store</text>
+
+  <!-- 3 Controller -->
+  <rect x="284" y="150" width="110" height="90" rx="16" fill="#ffffff" stroke="#fbcfe8" stroke-width="2"/>
+  <text x="339" y="200" text-anchor="middle" font-size="14" font-weight="700" fill="#831843">Controller</text>
+  <text x="339" y="270" text-anchor="middle" font-size="10" fill="#831843">StudentController</text>
+  <text x="339" y="284" text-anchor="middle" font-size="10" fill="#831843">@store</text>
+
+  <!-- 4 Validation -->
+  <rect x="416" y="150" width="110" height="90" rx="16" fill="#ffffff" stroke="#fbcfe8" stroke-width="2"/>
+  <text x="471" y="200" text-anchor="middle" font-size="14" font-weight="700" fill="#831843">Validation</text>
+  <text x="471" y="270" text-anchor="middle" font-size="10" fill="#831843">StoreStudentRequest</text>
+  <text x="471" y="284" text-anchor="middle" font-size="10" fill="#831843">rules() + authorize()</text>
+
+  <!-- 5 Model -->
+  <rect x="548" y="150" width="110" height="90" rx="16" fill="#ffffff" stroke="#fbcfe8" stroke-width="2"/>
+  <text x="603" y="200" text-anchor="middle" font-size="14" font-weight="700" fill="#831843">Model</text>
+  <text x="603" y="270" text-anchor="middle" font-size="10" fill="#831843">Student::create()</text>
+  <text x="603" y="284" text-anchor="middle" font-size="10" fill="#831843">+ Storage::store()</text>
+
+  <!-- 6 Database -->
+  <rect x="680" y="150" width="110" height="90" rx="16" fill="#ffffff" stroke="#fbcfe8" stroke-width="2"/>
+  <text x="735" y="200" text-anchor="middle" font-size="14" font-weight="700" fill="#831843">Database</text>
+  <text x="735" y="270" text-anchor="middle" font-size="10" fill="#831843">MySQL</text>
+  <text x="735" y="284" text-anchor="middle" font-size="10" fill="#831843">students, genders,</text>
+  <text x="735" y="296" text-anchor="middle" font-size="10" fill="#831843">programs, year_levels</text>
+
+  <!-- 7 Response -->
+  <rect x="680" y="330" width="110" height="90" rx="16" fill="#db2777"/>
+  <text x="735" y="380" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Response</text>
+  <text x="735" y="450" text-anchor="middle" font-size="10" fill="#831843">Redirect + flash</text>
+  <text x="735" y="464" text-anchor="middle" font-size="10" fill="#831843">session('success')</text>
+
+  <!-- forward arrows across the top row -->
+  <line x1="130" y1="195" x2="150" y2="195" stroke="#db2777" stroke-width="2" marker-end="url(#arrowLc)"/>
+  <line x1="262" y1="195" x2="282" y2="195" stroke="#db2777" stroke-width="2" marker-end="url(#arrowLc)"/>
+  <line x1="394" y1="195" x2="414" y2="195" stroke="#db2777" stroke-width="2" marker-end="url(#arrowLc)"/>
+  <line x1="526" y1="195" x2="546" y2="195" stroke="#db2777" stroke-width="2" marker-end="url(#arrowLc)"/>
+  <line x1="658" y1="195" x2="678" y2="195" stroke="#db2777" stroke-width="2" marker-end="url(#arrowLc)"/>
+
+  <!-- down from database to response -->
+  <line x1="735" y1="240" x2="735" y2="328" stroke="#db2777" stroke-width="2" marker-end="url(#arrowLc)"/>
+
+  <!-- response back to browser (bottom row, right to left) -->
+  <path d="M680,375 L75,375 L75,242" fill="none" stroke="#db2777" stroke-width="2" marker-end="url(#arrowLc)"/>
+  <text x="380" y="365" text-anchor="middle" font-size="11" fill="#831843">302 redirect to /students/{id} rendered as the student profile page</text>
+
+  <!-- validation failure shortcut -->
+  <path d="M471,240 L471,300 L207,300 L207,242" fill="none" stroke="#e11d48" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrowRoseLc)"/>
+  <text x="339" y="316" text-anchor="middle" font-size="11" fill="#9f1239">If validation fails: 302 back to the form with $errors and old() input (no database write)</text>
+
+  <text x="450" y="500" text-anchor="middle" font-size="12" fill="#831843">Every request also passes through the HTTP kernel's global middleware (session, CSRF, cookies)</text>
+  <text x="450" y="518" text-anchor="middle" font-size="12" fill="#831843">before it reaches the router, and again on the way back out to the browser.</text>
+  <text x="450" y="560" text-anchor="middle" font-size="12" fill="#831843">Mini Project 03 — Student Registration System (ITST 302)</text>
+</svg>

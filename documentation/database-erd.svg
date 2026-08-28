@@ -1,0 +1,108 @@
+<svg viewBox="0 0 1000 780" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1000" height="780" fill="#fdf2f8"/>
+  <text x="500" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#db2777">Database ER Diagram</text>
+  <text x="500" y="56" text-anchor="middle" font-size="13" fill="#831843">students references three lookup tables by foreign key</text>
+
+  <!-- ================= students entity ================= -->
+  <rect x="40" y="90" width="480" height="526" rx="12" fill="#ffffff" stroke="#db2777" stroke-width="2"/>
+  <rect x="40" y="90" width="480" height="40" rx="12" fill="#db2777"/>
+  <rect x="40" y="114" width="480" height="16" fill="#db2777"/>
+  <text x="280" y="116" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">students</text>
+
+  <text x="50" y="146" font-size="11" font-weight="700" fill="#9d174d">COLUMN</text>
+  <text x="250" y="146" font-size="11" font-weight="700" fill="#9d174d">TYPE</text>
+  <text x="380" y="146" font-size="11" font-weight="700" fill="#9d174d">CONSTRAINT</text>
+  <line x1="40" y1="152" x2="520" y2="152" stroke="#fbcfe8" stroke-width="1"/>
+
+  <!-- alternating row shading -->
+  <rect x="40" y="152" width="480" height="26" fill="#fdf2f8"/>
+  <rect x="40" y="204" width="480" height="26" fill="#fdf2f8"/>
+  <rect x="40" y="256" width="480" height="26" fill="#fdf2f8"/>
+  <rect x="40" y="308" width="480" height="26" fill="#fdf2f8"/>
+  <rect x="40" y="360" width="480" height="26" fill="#fdf2f8"/>
+  <rect x="40" y="412" width="480" height="26" fill="#fdf2f8"/>
+  <rect x="40" y="464" width="480" height="26" fill="#fdf2f8"/>
+  <rect x="40" y="516" width="480" height="26" fill="#fdf2f8"/>
+
+  <!-- rows -->
+  <g font-size="12.5" fill="#831843">
+    <text x="50" y="170">id</text><text x="250" y="170" font-family="Consolas, monospace">BIGINT UNSIGNED</text><text x="380" y="170" font-size="11" fill="#9d174d">PRIMARY KEY</text>
+    <text x="50" y="196">student_id</text><text x="250" y="196" font-family="Consolas, monospace">VARCHAR(50)</text><text x="380" y="196" font-size="11" fill="#9d174d">UNIQUE, NOT NULL</text>
+    <text x="50" y="222">first_name</text><text x="250" y="222" font-family="Consolas, monospace">VARCHAR(100)</text><text x="380" y="222" font-size="11" fill="#9d174d">NOT NULL</text>
+    <text x="50" y="248">middle_name</text><text x="250" y="248" font-family="Consolas, monospace">VARCHAR(100)</text><text x="380" y="248" font-size="11" fill="#9d174d">NULLABLE</text>
+    <text x="50" y="274">last_name</text><text x="250" y="274" font-family="Consolas, monospace">VARCHAR(100)</text><text x="380" y="274" font-size="11" fill="#9d174d">NOT NULL</text>
+    <text x="50" y="300">email</text><text x="250" y="300" font-family="Consolas, monospace">VARCHAR(255)</text><text x="380" y="300" font-size="11" fill="#9d174d">UNIQUE, NOT NULL</text>
+    <text x="50" y="326">mobile_number</text><text x="250" y="326" font-family="Consolas, monospace">VARCHAR(20)</text><text x="380" y="326" font-size="11" fill="#9d174d">NOT NULL, NUMERIC</text>
+    <text x="50" y="352">date_of_birth</text><text x="250" y="352" font-family="Consolas, monospace">DATE</text><text x="380" y="352" font-size="11" fill="#9d174d">NOT NULL</text>
+    <text x="50" y="378" font-weight="700">gender_id</text><text x="250" y="378" font-family="Consolas, monospace">BIGINT UNSIGNED</text><text x="380" y="378" font-size="11" fill="#be185d" font-weight="700">FK &#8594; genders.id</text>
+    <text x="50" y="404" font-weight="700">program_id</text><text x="250" y="404" font-family="Consolas, monospace">BIGINT UNSIGNED</text><text x="380" y="404" font-size="11" fill="#be185d" font-weight="700">FK &#8594; programs.id</text>
+    <text x="50" y="430" font-weight="700">year_level_id</text><text x="250" y="430" font-family="Consolas, monospace">BIGINT UNSIGNED</text><text x="380" y="430" font-size="11" fill="#be185d" font-weight="700">FK &#8594; year_levels.id</text>
+    <text x="50" y="456">address</text><text x="250" y="456" font-family="Consolas, monospace">TEXT</text><text x="380" y="456" font-size="11" fill="#9d174d">NOT NULL</text>
+    <text x="50" y="482">profile_picture</text><text x="250" y="482" font-family="Consolas, monospace">VARCHAR(255)</text><text x="380" y="482" font-size="11" fill="#9d174d">NOT NULL (storage path)</text>
+    <text x="50" y="508">created_at</text><text x="250" y="508" font-family="Consolas, monospace">TIMESTAMP</text><text x="380" y="508" font-size="11" fill="#9d174d">NULLABLE</text>
+    <text x="50" y="534">updated_at</text><text x="250" y="534" font-family="Consolas, monospace">TIMESTAMP</text><text x="380" y="534" font-size="11" fill="#9d174d">NULLABLE</text>
+  </g>
+
+  <g stroke="#fce7f3" stroke-width="1">
+    <line x1="40" y1="178" x2="520" y2="178"/><line x1="40" y1="204" x2="520" y2="204"/>
+    <line x1="40" y1="230" x2="520" y2="230"/><line x1="40" y1="256" x2="520" y2="256"/>
+    <line x1="40" y1="282" x2="520" y2="282"/><line x1="40" y1="308" x2="520" y2="308"/>
+    <line x1="40" y1="334" x2="520" y2="334"/><line x1="40" y1="360" x2="520" y2="360"/>
+    <line x1="40" y1="386" x2="520" y2="386"/><line x1="40" y1="412" x2="520" y2="412"/>
+    <line x1="40" y1="438" x2="520" y2="438"/><line x1="40" y1="464" x2="520" y2="464"/>
+    <line x1="40" y1="490" x2="520" y2="490"/><line x1="40" y1="516" x2="520" y2="516"/>
+  </g>
+
+  <!-- ================= genders entity ================= -->
+  <rect x="640" y="180" width="300" height="88" rx="12" fill="#ffffff" stroke="#db2777" stroke-width="2"/>
+  <rect x="640" y="180" width="300" height="34" rx="12" fill="#db2777"/>
+  <rect x="640" y="200" width="300" height="14" fill="#db2777"/>
+  <text x="790" y="203" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">genders</text>
+  <g font-size="12.5" fill="#831843">
+    <text x="650" y="238">id</text><text x="780" y="238" font-size="11" fill="#9d174d">PRIMARY KEY</text>
+    <text x="650" y="264">name</text><text x="780" y="264" font-size="11" fill="#9d174d">UNIQUE, NOT NULL</text>
+  </g>
+  <line x1="640" y1="244" x2="940" y2="244" stroke="#fce7f3" stroke-width="1"/>
+
+  <!-- ================= programs entity ================= -->
+  <rect x="640" y="308" width="300" height="88" rx="12" fill="#ffffff" stroke="#db2777" stroke-width="2"/>
+  <rect x="640" y="308" width="300" height="34" rx="12" fill="#db2777"/>
+  <rect x="640" y="328" width="300" height="14" fill="#db2777"/>
+  <text x="790" y="331" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">programs</text>
+  <g font-size="12.5" fill="#831843">
+    <text x="650" y="366">id</text><text x="780" y="366" font-size="11" fill="#9d174d">PRIMARY KEY</text>
+    <text x="650" y="392">name</text><text x="780" y="392" font-size="11" fill="#9d174d">UNIQUE, NOT NULL</text>
+  </g>
+  <line x1="640" y1="372" x2="940" y2="372" stroke="#fce7f3" stroke-width="1"/>
+
+  <!-- ================= year_levels entity ================= -->
+  <rect x="640" y="436" width="300" height="114" rx="12" fill="#ffffff" stroke="#db2777" stroke-width="2"/>
+  <rect x="640" y="436" width="300" height="34" rx="12" fill="#db2777"/>
+  <rect x="640" y="456" width="300" height="14" fill="#db2777"/>
+  <text x="790" y="459" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">year_levels</text>
+  <g font-size="12.5" fill="#831843">
+    <text x="650" y="494">id</text><text x="780" y="494" font-size="11" fill="#9d174d">PRIMARY KEY</text>
+    <text x="650" y="520">name</text><text x="780" y="520" font-size="11" fill="#9d174d">UNIQUE, NOT NULL</text>
+    <text x="650" y="540">sort_order</text><text x="780" y="540" font-size="11" fill="#9d174d">TINYINT UNSIGNED</text>
+  </g>
+  <line x1="640" y1="500" x2="940" y2="500" stroke="#fce7f3" stroke-width="1"/>
+  <line x1="640" y1="526" x2="940" y2="526" stroke="#fce7f3" stroke-width="1"/>
+
+  <!-- ================= relationships ================= -->
+  <g fill="none" stroke="#db2777" stroke-width="2">
+    <path d="M520,378 C580,378 580,224 640,224"/>
+    <path d="M520,404 C580,404 580,352 640,352"/>
+    <path d="M520,430 C580,430 580,493 640,493"/>
+  </g>
+  <text x="530" y="372" font-size="11" fill="#be185d">1</text>
+  <text x="628" y="220" font-size="11" fill="#be185d">*</text>
+  <text x="530" y="398" font-size="11" fill="#be185d">1</text>
+  <text x="628" y="348" font-size="11" fill="#be185d">*</text>
+  <text x="530" y="450" font-size="11" fill="#be185d">1</text>
+  <text x="628" y="489" font-size="11" fill="#be185d">*</text>
+
+  <text x="500" y="680" text-anchor="middle" font-size="12" fill="#831843">Each lookup table holds one row per option (Male/Female/Other, the offered</text>
+  <text x="500" y="698" text-anchor="middle" font-size="12" fill="#831843">degree programs, 1st&#8211;4th Year) so the registration form and validation read</text>
+  <text x="500" y="716" text-anchor="middle" font-size="12" fill="#831843">their choices from MySQL instead of a hardcoded list in the application code.</text>
+  <text x="500" y="750" text-anchor="middle" font-size="12" fill="#831843">Mini Project 03 — Student Registration System (ITST 302)</text>
+</svg>
